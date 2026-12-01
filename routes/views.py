@@ -66,6 +66,10 @@ def post(slug):
         response.set_cookie('blog_user_id', user_id, expires=datetime.now() + timedelta(days=365), httponly=True, samesite='Lax', secure=not is_local)
     return response
 
+@views_bp.route('/health')
+def health():
+    return 'OK', 200, {'Content-Type': 'text/plain', 'Cache-Control': 'no-store'}
+
 @views_bp.route('/bot')
 def bot_page():
     return render_template('bot.html', year=datetime.now().year)
